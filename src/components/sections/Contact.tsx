@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Phone, ArrowUpRight } from "lucide-react";
+import { Mail, Github, Linkedin, ArrowUpRight } from "lucide-react";
 import SectionLabel from "../ui/SectionLabel";
 import FlipHeading from "../ui/FlipHeading";
 
@@ -18,7 +18,6 @@ const links = [
     label: "linkedin.com/in/aryan--varma/",
     href: "https://www.linkedin.com/in/aryan--varma/",
   },
-  { icon: Phone, label: "+91 94394 18123", href: "tel:+919439418123" },
 ];
 
 export default function Contact() {

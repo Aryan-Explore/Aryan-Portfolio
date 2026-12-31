@@ -1,89 +1,241 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource/dm-sans/400.css";
-@import "@fontsource/dm-sans/500.css";
-@import "@fontsource/dm-sans/600.css";
-@import "@fontsource/dm-sans/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-main: "DM Sans", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--bg-base);
-  --color-foreground: var(--text-primary);
-  --color-card: var(--bg-card);
-  --color-card-foreground: var(--text-primary);
-  --color-popover: var(--bg-card);
-  --color-popover-foreground: var(--text-primary);
-  --color-primary: var(--text-primary);
-  --color-primary-foreground: var(--bg-base);
-  --color-secondary: var(--bg-subtle);
-  --color-secondary-foreground: var(--text-primary);
-  --color-muted: var(--bg-subtle);
-  --color-muted-foreground: var(--text-secondary);
-  --color-accent: var(--bg-subtle);
-  --color-accent-foreground: var(--text-primary);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--bg-soft);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--bg-soft);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--bg-soft);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--bg-soft);
+  --color-muted-foreground: var(--taupe);
+  --color-accent: var(--bg-soft);
+  --color-accent-foreground: var(--ink);
   --color-destructive: oklch(0.577 0.245 27.325);
-  --color-destructive-foreground: var(--text-primary);
-  --color-border: var(--border-base);
-  --color-input: var(--border-base);
-  --color-ring: var(--text-tertiary);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--cream);
 }
 
 :root {
   --radius: 0.5rem;
-  --bg-base: #090909;
-  --bg-card: #111111;
-  --bg-subtle: #1a1a1a;
-  --border-base: rgba(255, 255, 255, 0.07);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --text-primary: #f0eee8;
-  --text-secondary: #a09e98;
-  --text-tertiary: #5a5855;
-  --font-main: "DM Sans", system-ui, sans-serif;
-}
-
-.dark {
-  --bg-base: #090909;
-  --bg-card: #111111;
-  --bg-subtle: #1a1a1a;
+  --bg: #0a0908;
+  --bg-soft: #100e0c;
+  --ink: #f2ede3;
+  --ink-dim: #d8d1c2;
+  --taupe: #b3aa99;
+  --taupe-dim: #a79d8a;
+  --cream: #eed9a0;
+  --line: rgba(242, 237, 227, 0.14);
+  --line-strong: rgba(242, 237, 227, 0.28);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   * {
-    border-color: var(--border-base);
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
   html,
   body {
-    background-color: var(--bg-base);
-    color: var(--text-primary);
-    font-family: var(--font-main);
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
   ::selection {
-    background: var(--text-primary);
-    color: var(--bg-base);
+    background: var(--cream);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
   }
 }
 
-@utility marquee-track {
-  display: flex;
-  width: max-content;
+.serif-i {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--taupe-dim);
+}
+
+/* Signature bouncing pixel logo */
+.pixel-logo {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+  border-radius: 22%;
+  display: block;
+  background: #f3e5b8;
+}
+@keyframes logo-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(calc(var(--bob, 10px) * -1)) scale(0.98, 1.03);
+  }
+  55% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+  75% {
+    transform: translateY(calc(var(--bob, 10px) * -0.45)) scale(1, 1.01);
+  }
+}
+.bouncing {
+  animation: logo-bob 1.9s var(--spring) infinite;
   will-change: transform;
 }
 
+/* Intro overlay */
+@keyframes intro-hello {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.intro-hello {
+  animation: intro-hello 0.7s var(--ease-out) both;
+}
+.intro-leaving {
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+/* Scroll reveal — transform only, content always visible */
+.reveal {
+  transform: translateY(20px);
+  transition: transform 0.95s var(--ease-out);
+}
+.reveal.in {
+  transform: translateY(0);
+}
+
+/* Underline link */
+.u-link {
+  position: relative;
+  text-decoration: none;
+}
+.u-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+.u-link:hover::after,
+.u-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* JARVIS orb — hairline rings only, no glow */
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+.orb-ring {
+  border: 1px solid var(--line-strong);
+  border-radius: 9999px;
+}
+.orb-ring-dashed {
+  border: 1px dashed rgba(238, 217, 160, 0.45);
+  border-radius: 9999px;
+  animation: orb-spin 26s linear infinite;
+}
+.orb-awake .orb-core {
+  animation: orb-pulse 1.6s var(--spring) infinite;
+}
+.orb-awake .orb-ring-dashed {
+  animation-duration: 7s;
+}
+
+/* Category index rows */
+.cat-row {
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
+}
+.cat-dim {
+  opacity: 0.32;
+}
+.cat-active {
+  transform: translateX(6px);
+}
+
+/* Gate diagram */
+.gate-line {
+  transition: background-color 0.5s var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  html {
+    scroll-behavior: auto;
+  }
+  .bouncing,
+  .orb-ring-dashed,
+  .orb-awake .orb-core,
+  .intro-hello {
     animation: none !important;
-    transform: none !important;
-    flex-wrap: wrap;
-    width: 100%;
+  }
+  .reveal {
+    transform: none;
+    transition: none;
+  }
+  .cat-row,
+  .u-link::after {
+    transition: none;
   }
 }
