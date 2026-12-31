@@ -34,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -77,29 +77,49 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aryan Varma, Frontend Developer & AI Explorer" },
+      { title: "Aryan Varma — Software Developer" },
       {
         name: "description",
         content:
-          "Aryan Varma, frontend developer and AI explorer building responsive, intentional interfaces with React, Tailwind, and Framer Motion.",
+          "Aryan Varma is a software developer building precise web and native products — Brain Bin, CampusPro, JARVIS — and a Founder's Office & Technology intern alumnus of GETALONG. CSE undergrad at ITER, Bhubaneswar.",
       },
       { name: "author", content: "Aryan Varma" },
-      { property: "og:title", content: "Aryan Varma, Frontend Developer & AI Explorer" },
+      { property: "og:title", content: "Aryan Varma — Software Developer" },
       {
         property: "og:description",
         content:
-          "Frontend developer and AI explorer. Building Brain Bin, DormEase, Tick It and more.",
+          "Precise web and native products: Brain Bin, CampusPro, JARVIS. Open to internships and collaborations.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Aryan Varma, Frontend Developer & AI Explorer" },
-      { name: "description", content: "Enhances a frontend portfolio with a cinematic intro, 3D elements, and interactive typography." },
-      { property: "og:description", content: "Enhances a frontend portfolio with a cinematic intro, 3D elements, and interactive typography." },
-      { name: "twitter:description", content: "Enhances a frontend portfolio with a cinematic intro, 3D elements, and interactive typography." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ed879e83-5e8c-4f3f-9f43-dcbb48c617f9/id-preview-fa3ceef0--dff35601-924f-4c88-87ef-cb206dfe0b3d.lovable.app-1782760498833.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ed879e83-5e8c-4f3f-9f43-dcbb48c617f9/id-preview-fa3ceef0--dff35601-924f-4c88-87ef-cb206dfe0b3d.lovable.app-1782760498833.png" },
+      { property: "og:url", content: "https://aryan-portfolio-weld.vercel.app/" },
+      {
+        property: "og:image",
+        content: "https://aryan-portfolio-weld.vercel.app/pixel-character.png",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Aryan Varma — Software Developer" },
+      {
+        name: "twitter:description",
+        content:
+          "Precise web and native products: Brain Bin, CampusPro, JARVIS. Open to internships and collaborations.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://aryan-portfolio-weld.vercel.app/pixel-character.png",
+      },
+      { name: "theme-color", content: "#0a0908" },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: "/pixel-character.png" },
+      { rel: "apple-touch-icon", href: "/pixel-character.png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
