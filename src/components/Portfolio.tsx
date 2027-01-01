@@ -480,12 +480,14 @@ export default function Portfolio() {
                     Dorm<span className="serif-i">Ease</span>
                   </h3>
                   <p className="mt-3 max-w-lg leading-relaxed" style={{ color: "var(--taupe)" }}>
-                    A hostel management platform unifying attendance, maintenance, food feedback
-                    and laundry into one set of responsive workflows.
+                    Hostel life, finally in order — a professional webpage bringing food,
+                    maintenance, laundry, attendance and announcements together for students
+                    and wardens.
                   </p>
-                  <Meta items={["React", "JavaScript", "Tailwind CSS"]} />
+                  <Meta items={["React", "TypeScript", "Tailwind CSS"]} />
                 </div>
-                <div className="md:col-span-3 md:text-right">
+                <div className="flex flex-col gap-2.5 md:col-span-3 md:items-end">
+                  <ExtLink href="https://dormease-nine.vercel.app">Live webpage</ExtLink>
                   <ExtLink href="https://github.com/Aryan-Explore/DORMEASE">GitHub repository</ExtLink>
                 </div>
               </div>
