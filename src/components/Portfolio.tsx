@@ -290,21 +290,25 @@ export default function Portfolio() {
             <Reveal>
               <div className="grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-7">
-                  <p className="eyebrow">01 — Resource Platform</p>
+                  <p className="eyebrow">01 — Native Mac App · v1.0</p>
                   <h3 className="mt-4 text-[clamp(2.6rem,7vw,5.5rem)] leading-none font-semibold tracking-[-0.035em]">
                     Brain <span className="serif-i">Bin</span>
                   </h3>
                   <p className="mt-6 max-w-xl text-lg leading-relaxed" style={{ color: "var(--ink-dim)" }}>
-                    A student resource-sharing platform for notes, assignments, projects and
-                    PYQs — one calm place instead of forty scattered chats and drives.
+                    A native macOS app for notes, assignments, projects and PYQs — one calm
+                    library on your own Mac instead of forty scattered chats and drives.
                   </p>
                   <p className="mt-4 max-w-xl leading-relaxed" style={{ color: "var(--taupe)" }}>
-                    Category-based filtering makes discovery fast; a reusable component
-                    architecture keeps every screen consistent across phones, tablets and laptops.
+                    Drag files in and Brain Bin copies them into its own storage, organised by
+                    category, subject, year and semester, with search and Quick Look preview.
+                    No terminal, no server, no account — it opens from Applications and works
+                    offline. It began as a web platform; the Mac app is the current version,
+                    and both live in the same repository.
                   </p>
-                  <Meta items={["React", "Tailwind CSS", "Framer Motion"]} />
-                  <div className="mt-7">
+                  <Meta items={["Swift · SwiftUI", "macOS", "Local-First", "Offline"]} />
+                  <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
                     <ExtLink href="https://github.com/Aryan-Explore/BRAIN-BIN">GitHub repository</ExtLink>
+                    <ExtLink href="https://github.com/Aryan-Explore/BRAIN-BIN/tree/main/macos">Mac app source</ExtLink>
                   </div>
                 </div>
                 <div className="lg:col-span-5">
